@@ -1,0 +1,14 @@
+server:
+  port: 8080
+app:
+  aws:
+    region: ${AWS_REGION:ap-south-1}
+    # Set only for DynamoDB Local, e.g. http://localhost:8000
+    endpoint: ${DYNAMODB_ENDPOINT:}
+  table:
+    name: ${USERS_TABLE:users}
+    auto-create: ${AUTO_CREATE_TABLE:false}
+  jwt:
+    # Required, at least 32 characters. No default on purpose.
+    secret: ${JWT_SECRET}
+    expiry-minutes: 30
